@@ -126,14 +126,15 @@ a { color: var(--marque-encre); }
 /* ── Boutons ─────────────────────────────────────────────────────────────── */
 .bouton { display: flex; align-items: center; justify-content: center; gap: var(--e-2); width: 100%; min-height: var(--h-bouton); padding: 0 var(--e-5); border: 0; border-radius: var(--r-controle); background: var(--marque); color: var(--sur-marque); font-weight: 650; font-size: var(--t-17); text-align: center; line-height: 1.25; text-decoration: none; }
 .bouton.geant { min-height: var(--h-geant); font-size: var(--t-20); font-weight: 700; }
-.bouton.perify { background: var(--perify-marque); color: var(--perify-ardoise); }
+/* Bouton « de Perify » : à la couleur de la page. Avant la boutique (installer, code d’accès, ouverture), l’habillage est « perify » ; ensuite, celui du commerce. */
+.bouton.perify { background: var(--marque); color: var(--sur-marque); }
 .bouton.second { background: var(--surface); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--bord-champ); }
 .bouton.second-marque { background: var(--surface); color: var(--marque-encre); box-shadow: inset 0 0 0 2px var(--marque-encre); }
 .bouton.danger { background: var(--surface); color: var(--refus); box-shadow: inset 0 0 0 1.5px var(--refus); }
 .bouton.blanc { background: var(--surface); color: var(--encre); }
 .bouton:disabled, .bouton.inactif { background: var(--trait); color: var(--encre-2); box-shadow: none; }
 .bouton.occupe:disabled { background: var(--marque); color: var(--sur-marque); }
-.bouton.perify.occupe:disabled { background: var(--perify-marque); color: var(--perify-ardoise); }
+.bouton.perify.occupe:disabled { background: var(--marque); color: var(--sur-marque); }
 .bouton.petit { width: auto; min-height: 48px; padding: 0 var(--e-4); border-radius: var(--r-vignette); font-size: var(--t-16); }
 .bouton-texte { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: var(--h-cible); padding: 0 var(--e-2); border: 0; background: none; color: var(--marque-encre); font-weight: 600; font-size: var(--t-17); text-align: center; text-decoration: none; }
 .bouton-texte.discret { color: var(--encre-2); font-weight: 500; }
@@ -377,6 +378,8 @@ html[data-habillage="perify"] .tuile-scan .nfc { background: var(--perify-ardois
 .kpi .tend .ico { width: 18px; height: 18px; stroke-width: 2.6; }
 .graphe svg { display: block; width: 100%; height: auto; }
 .graphe .barre { fill: var(--marque); }
+/* Le vert vif de Perify sur blanc ne fait que 2,3:1 : barres en vert foncé (7,1:1), couleur Perify seulement. */
+html[data-habillage="perify"] .graphe .barre { fill: var(--marque-encre); }
 .graphe .ligne-grille { stroke: var(--trait); }
 .graphe .jours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); color: var(--encre-2); font-size: var(--t-16); margin-top: 6px; }
 .graphe .jours span:nth-child(2) { text-align: center; }
@@ -463,7 +466,7 @@ html[data-habillage="perify"] .tuile-scan .nfc { background: var(--perify-ardois
 .entree { padding-top: var(--e-6); }
 .marque-perify { display: flex; justify-content: center; }
 .marque-perify img { height: 44px; width: auto; }
-.clef { width: 72px; height: 72px; margin: 28px auto 16px; border-radius: 22px; background: var(--perify-marque-clair); color: var(--perify-marque-encre); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.clef { width: 72px; height: 72px; margin: 28px auto 16px; border-radius: 22px; background: var(--marque-clair); color: var(--marque-encre); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
 .clef .ico { width: 40px; height: 40px; }
 .entree h1, .verrou h1 { text-align: center; font-weight: 800; font-size: var(--t-28); line-height: 1.15; letter-spacing: -0.02em; }
 .entree .chapo, .verrou .chapo { text-align: center; margin: 10px var(--e-3) var(--e-5); }
