@@ -2,13 +2,13 @@
    Les sept jetons par métier sont une COPIE EXACTE du tableau HABILLAGES du bloc PERIFY_HABILLAGE du site client
    (card.html) : la boutique a dans son espace la couleur que ses clients voient sur leur carte. Un essai vérifie que
    les deux tableaux restent identiques au caractère près. Seule l'apparence en dépend : un métier inconnu prend
-   l'orange Perify, jamais la couleur d'un autre commerce. */
+   le vert Perify, jamais la couleur d'un autre commerce. */
 (function () {
   'use strict';
   var PP = window.PP = window.PP || {};
 
   /* HABILLAGES:debut */
-  var HABILLAGES = { perify:{marque:'#FF6B2C',surMarque:'#1B1F3B',marqueClair:'#FFEDE4',marqueEncre:'#C2410C',marqueProfond:'#1B1F3B',surProfond:'#FFFFFF',profondLibelle:'#FF6B2C',bandeau:''}, boulangerie:{marque:'#3A7A1E',surMarque:'#FFFFFF',marqueClair:'#EBF2E9',marqueEncre:'#3A7A1E',marqueProfond:'#3E7A1A',surProfond:'#FFFFFF',profondLibelle:'#FBEECF',bandeau:'assets/boulangerie/bandeau.webp'}, baps:{marque:'#A04E27',surMarque:'#FFFFFF',marqueClair:'#F6EAE3',marqueEncre:'#A04E27',marqueProfond:'#581816',surProfond:'#FFFFFF',profondLibelle:'#F3B068',bandeau:'assets/baps/bandeau.webp'}, fleuriste:{marque:'#BC5185',surMarque:'#FFFFFF',marqueClair:'#F8EEF3',marqueEncre:'#AD4B7A',marqueProfond:'#6E1A44',surProfond:'#FFFFFF',profondLibelle:'#F4B6D2',bandeau:''}, pizzeria:{marque:'#C8442E',surMarque:'#FFFFFF',marqueClair:'#FAECEA',marqueEncre:'#C0412C',marqueProfond:'#702014',surProfond:'#FFFFFF',profondLibelle:'#F2A07E',bandeau:''}, vape:{marque:'#6D5AE0',surMarque:'#FFFFFF',marqueClair:'#F0EFFC',marqueEncre:'#6B58DC',marqueProfond:'#2C2366',surProfond:'#FFFFFF',profondLibelle:'#B6ABFF',bandeau:''}, restaurant:{marque:'#9A3F4C',surMarque:'#FFFFFF',marqueClair:'#F5ECED',marqueEncre:'#9A3F4C',marqueProfond:'#4E1C23',surProfond:'#FFFFFF',profondLibelle:'#D78F99',bandeau:''}, primeur:{marque:'#E0892E',surMarque:'#1B1F3B',marqueClair:'#FCF3EA',marqueEncre:'#9D6020',marqueProfond:'#703E0C',surProfond:'#FFFFFF',profondLibelle:'#F8C87C',bandeau:''} };
+  var HABILLAGES = { perify:{marque:'#22C55E',surMarque:'#0F172A',marqueClair:'#E7F8ED',marqueEncre:'#166534',marqueProfond:'#14532D',surProfond:'#FFFFFF',profondLibelle:'#BEF264',bandeau:''}, boulangerie:{marque:'#3A7A1E',surMarque:'#FFFFFF',marqueClair:'#EBF2E9',marqueEncre:'#3A7A1E',marqueProfond:'#3E7A1A',surProfond:'#FFFFFF',profondLibelle:'#FBEECF',bandeau:'assets/boulangerie/bandeau.webp'}, baps:{marque:'#A04E27',surMarque:'#FFFFFF',marqueClair:'#F6EAE3',marqueEncre:'#A04E27',marqueProfond:'#581816',surProfond:'#FFFFFF',profondLibelle:'#F3B068',bandeau:'assets/baps/bandeau.webp'}, fleuriste:{marque:'#BC5185',surMarque:'#FFFFFF',marqueClair:'#F8EEF3',marqueEncre:'#AD4B7A',marqueProfond:'#6E1A44',surProfond:'#FFFFFF',profondLibelle:'#F4B6D2',bandeau:''}, pizzeria:{marque:'#C8442E',surMarque:'#FFFFFF',marqueClair:'#FAECEA',marqueEncre:'#C0412C',marqueProfond:'#702014',surProfond:'#FFFFFF',profondLibelle:'#F2A07E',bandeau:''}, vape:{marque:'#6D5AE0',surMarque:'#FFFFFF',marqueClair:'#F0EFFC',marqueEncre:'#6B58DC',marqueProfond:'#2C2366',surProfond:'#FFFFFF',profondLibelle:'#B6ABFF',bandeau:''}, restaurant:{marque:'#9A3F4C',surMarque:'#FFFFFF',marqueClair:'#F5ECED',marqueEncre:'#9A3F4C',marqueProfond:'#4E1C23',surProfond:'#FFFFFF',profondLibelle:'#D78F99',bandeau:''}, primeur:{marque:'#E0892E',surMarque:'#1B1F3B',marqueClair:'#FCF3EA',marqueEncre:'#9D6020',marqueProfond:'#703E0C',surProfond:'#FFFFFF',profondLibelle:'#F8C87C',bandeau:''} };
   /* HABILLAGES:fin */
   var JETONS = { marque: '--marque', surMarque: '--sur-marque', marqueClair: '--marque-clair', marqueEncre: '--marque-encre', marqueProfond: '--marque-profond', surProfond: '--sur-profond', profondLibelle: '--profond-libelle' };
 
@@ -33,12 +33,13 @@
   }
   function contraste(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
   var SUCCES = '#1A7F37', REFUS = '#B42318';
-  /* « Pas enregistré » (R4) a son fond à lui : la nuit Perify (son rose pâle d'avant se confondait
-     avec la teinte claire de « Déjà validé », à 1,03:1). Gardé ici pour que la garde le compare aussi. */
-  var PAS_ENREGISTRE = '#1B1F3B';
+  /* « Pas enregistré » (R4) a son fond à lui : l'ardoise Perify (son rose pâle d'avant se confondait
+     avec la teinte claire de « Déjà validé », à 1,03:1 ; le vert sapin se confondrait avec le vert du succès).
+     Gardé ici pour que la garde le compare aussi, et égal à --perify-ardoise de app.css. */
+  var PAS_ENREGISTRE = '#0F172A';
 
   /** La couleur de « Déjà validé par le client » : la teinte claire du commerce, sauf si elle se confondait avec le
-      vert, le rouge ou la nuit de « Pas enregistré » (moins de 3:1 entre les deux fonds) ; alors une surface blanche. */
+      vert, le rouge ou l'ardoise de « Pas enregistré » (moins de 3:1 entre les deux fonds) ; alors une surface blanche. */
   function fondDejaValide(h) {
     return (contraste(h.marqueClair, SUCCES) >= 3 && contraste(h.marqueClair, REFUS) >= 3 && contraste(h.marqueClair, PAS_ENREGISTRE) >= 3) ? h.marqueClair : '#FFFFFF';
   }
